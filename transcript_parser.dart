@@ -18,7 +18,7 @@ class TranscriptParser {
       final endSec = (item['end'] as num?)?.toDouble() ?? startSec;
 
       final startMs = (startSec * 1000).round();
-      final endMs = ((endSec * 1000).round()).clamp(startMs + 500, 1 << 31);
+      final endMs = ((endSec * 1000).round()).clamp(startMs + 500, 1 << 31).toInt();
 
       result.add(
         SubtitleSegment(
