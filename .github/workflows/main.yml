@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Rapikan struktur
         run: |
           mkdir -p lib/models lib/utils lib/widgets
@@ -19,10 +20,17 @@ jobs:
           mv srt_exporter.dart lib/utils/srt_exporter.dart || true
           mv export_srt_button.dart lib/widgets/export_srt_button.dart || true
           cp -r lib /tmp/lib_backup
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
+
       - name: Buat folder Android yang hilang
         run: |
           flutter create --org com.example.srtconverter --project-name srt_converter .
@@ -43,8 +51,11 @@ jobs:
             uses-material-design: true
           EOF
           cat pubspec.yaml
+
       - run: flutter pub get
+
       - run: flutter build apk --release
+
       - uses: actions/upload-artifact@v4
         with:
           name: app-release
