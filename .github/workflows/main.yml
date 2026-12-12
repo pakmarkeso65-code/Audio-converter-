@@ -16,6 +16,7 @@ jobs:
           mkdir -p lib/models lib/utils lib/widgets
           mv main.dart lib/main.dart || true
           mv subjudul_segment.dart lib/models/subtitle_segment.dart || true
+          mv subtitle_segment.dart lib/models/subtitle_segment.dart || true
           mv transcript_parser.dart lib/utils/transcript_parser.dart || true
           mv srt_exporter.dart lib/utils/srt_exporter.dart || true
           mv export_srt_button.dart lib/widgets/export_srt_button.dart || true
